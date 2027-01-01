@@ -1,0 +1,428 @@
+<title>Anita · Grupo Palco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --paper: #F5F1E8; --card: #FBF8F1; --ink: #3D3628; --muted: #877C66;
+    --line: #E3DBC9; --line-strong: #CFC5AD; --accent: #996F22;
+    --ok: #3E7A4E; --bajo: #A8442E; --fila-hover: rgba(0,0,0,0.025);
+    --control: #F1EBDD;
+    --v1: #8A4D14; --v1-bg: rgba(160,90,28,0.16);
+    --v2: #47714A; --v2-bg: rgba(71,113,74,0.07);
+    --v3: #4E6580; --v3-bg: rgba(78,101,128,0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #201B12; --card: #292317; --ink: #EDE5D2; --muted: #A79A80;
+      --line: #3B3424; --line-strong: #55492F; --accent: #C89A4B;
+      --ok: #7FB08A; --bajo: #D08370; --fila-hover: rgba(255,255,255,0.03);
+      --control: #322B1C;
+      --v1: #E8B476; --v1-bg: rgba(217,160,94,0.20);
+      --v2: #93B58F; --v2-bg: rgba(147,181,143,0.09);
+      --v3: #8FA9C4; --v3-bg: rgba(143,169,196,0.09);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #201B12; --card: #292317; --ink: #EDE5D2; --muted: #A79A80;
+    --line: #3B3424; --line-strong: #55492F; --accent: #C89A4B;
+    --ok: #7FB08A; --bajo: #D08370; --fila-hover: rgba(255,255,255,0.03);
+    --control: #322B1C;
+    --v1: #E8B476; --v1-bg: rgba(217,160,94,0.20);
+    --v2: #93B58F; --v2-bg: rgba(147,181,143,0.09);
+    --v3: #8FA9C4; --v3-bg: rgba(143,169,196,0.09);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink); margin: 0;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; line-height: 1.5;
+  }
+  .pagina { max-width: 1080px; margin: 0 auto; padding: 48px 28px 64px; }
+  header { margin-bottom: 36px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 6px;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 40px;
+    margin: 0 0 10px; text-wrap: balance;
+  }
+  .sello { color: var(--muted); font-size: 13px; margin: 0; }
+  h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 24px;
+    margin: 44px 0 6px; text-wrap: balance;
+  }
+  .nota { color: var(--muted); font-size: 13px; max-width: 68ch; margin: 0 0 16px; }
+  .tabla-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 14px; }
+  thead th {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-align: right; white-space: nowrap;
+  }
+  tr.grp th { border-bottom: 1px solid var(--line); text-align: center; color: var(--accent); padding-top: 14px; }
+  tr.grp th.ind { text-align: left; vertical-align: bottom; color: var(--muted); }
+  tr.sub th { border-bottom: 1px solid var(--line-strong); padding-bottom: 10px; }
+  tr.sub th.ind { text-align: left; }
+  tbody th.ind {
+    text-align: left; font-weight: 500; font-size: 14px; white-space: nowrap; color: var(--ink);
+  }
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--fila-hover); }
+  td.num { text-align: right; white-space: nowrap; }
+  td.num.g { font-weight: 600; }
+  table.resumen td.num.g { border-left: 1px solid var(--line); }
+  table.resumen .w-dia { background: var(--v1-bg); }
+  table.resumen .w-mes { background: var(--v2-bg); }
+  table.resumen .w-tot { background: var(--v3-bg); }
+  table.resumen tr.grp th.w-dia, table.resumen tr.sub th.w-dia { color: var(--v1); }
+  table.resumen tr.grp th.w-mes, table.resumen tr.sub th.w-mes { color: var(--v2); }
+  table.resumen tr.grp th.w-tot, table.resumen tr.sub th.w-tot { color: var(--v3); }
+  tr.dist th.ind { font-weight: 600; }
+  tr.total th.ind { font-weight: 700; }
+  tr.total { border-top: 1px solid var(--line-strong); }
+  tr.total td { font-weight: 700; }
+  tr.sup { background: var(--fila-hover); border-top: 1px solid var(--line-strong); }
+  tr.sup th.ind {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  tr.sup td { font-weight: 600; }
+  .dist-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--paper);
+    background: var(--accent); border-radius: 4px; padding: 1px 6px; margin-left: 8px;
+    vertical-align: 1px;
+  }
+  th.ind.v { padding-left: 34px; font-weight: 400; }
+  td.uso { font-weight: 600; }
+  td.uso.ok { color: var(--ok); }
+  td.uso.bajo { color: var(--bajo); }
+  td.vacio { color: var(--muted); text-align: center; padding: 28px; }
+  .filtros {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0 0 12px;
+  }
+  .filtros .grupo-f { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .filtros .rotulo {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chip-btn {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--ink);
+    background: var(--control); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; cursor: pointer;
+  }
+  .chip-btn:hover { border-color: var(--line-strong); }
+  .chip-btn.on { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+  .chip-btn:focus-visible, #f-sup:focus-visible, #f-q:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  #f-sup, #f-q {
+    font: inherit; font-size: 13px; color: var(--ink); background: var(--control);
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px;
+  }
+  #f-q { min-width: 220px; }
+  #f-q::placeholder { color: var(--muted); }
+  #kt-sel { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+  #tabla-kt thead th[data-k] { cursor: pointer; user-select: none; }
+  #tabla-kt thead th[data-k]:hover { color: var(--ink); }
+  #tabla-kt thead th[aria-sort="descending"]::after { content: " ▾"; color: var(--accent); }
+  #tabla-kt thead th[aria-sort="ascending"]::after { content: " ▴"; color: var(--accent); }
+  #tabla-kt th.ind { text-align: left; }
+  footer {
+    margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px;
+  }
+</style>
+
+<div class="pagina">
+  <header>
+    <p class="eyebrow">Canal WhatsApp · Anita</p>
+    <h1>Grupo Palco</h1>
+    <p class="sello">Canal al 31-dic-2026 · Cartera K+T al 2-sep-2026 · Pedidos K+T: dic-26 al día 29 vs dic-25 (mes cerrado)</p>
+  </header>
+
+  <h2>Resumen del canal</h2>
+  <p class="nota">Los tres bloques miran la misma operación en ventanas distintas: el último día
+  con datos (destacado), el mes en curso y el acumulado desde el arranque (15 de agosto).</p>
+  <div class="tabla-scroll">
+<table class="resumen">
+  <thead>
+    <tr class="grp"><th rowspan="2" class="ind">Indicador</th>
+      <th colspan="3" class="w-dia">DÍA 31-DIC</th>
+      <th colspan="3" class="w-mes">ACUM. DICIEMBRE</th>
+      <th colspan="3" class="w-tot">DESDE 15-AGO</th></tr>
+    <tr class="sub"><th class="w-dia">PALCO</th><th class="w-dia">PDB</th><th class="w-dia">GRUPO</th><th class="w-mes">PALCO</th><th class="w-mes">PDB</th><th class="w-mes">GRUPO</th><th class="w-tot">PALCO</th><th class="w-tot">PDB</th><th class="w-tot">GRUPO</th></tr>
+  </thead>
+  <tbody>
+    <tr><th class="ind">Mensajes enviados</th><td class="num w-dia">0</td><td class="num w-dia">0</td><td class="num w-dia g">0</td><td class="num w-mes">10.949</td><td class="num w-mes">4.230</td><td class="num w-mes g">15.179</td><td class="num w-tot">42.496</td><td class="num w-tot">18.043</td><td class="num w-tot g">60.539</td></tr>
+    <tr><th class="ind">Entregados (% s/ enviados)</th><td class="num w-dia">–</td><td class="num w-dia">–</td><td class="num w-dia g">–</td><td class="num w-mes">90%</td><td class="num w-mes">97%</td><td class="num w-mes g">92%</td><td class="num w-tot">91%</td><td class="num w-tot">97%</td><td class="num w-tot g">93%</td></tr>
+    <tr><th class="ind">Cartera contactada (% padrón)</th><td class="num w-dia">0%</td><td class="num w-dia">0%</td><td class="num w-dia g">0%</td><td class="num w-mes">100%</td><td class="num w-mes">100%</td><td class="num w-mes g">100%</td><td class="num w-tot">100%</td><td class="num w-tot">100%</td><td class="num w-tot g">100%</td></tr>
+    <tr><th class="ind">Respuesta</th><td class="num w-dia">–</td><td class="num w-dia">–</td><td class="num w-dia g">–</td><td class="num w-mes">7,1%</td><td class="num w-mes">8,0%</td><td class="num w-mes g">7,4%</td><td class="num w-tot">6,5%</td><td class="num w-tot">6,1%</td><td class="num w-tot g">6,4%</td></tr>
+    <tr><th class="ind">Conversión a pedido</th><td class="num w-dia">–</td><td class="num w-dia">–</td><td class="num w-dia g">–</td><td class="num w-mes">17%</td><td class="num w-mes">26%</td><td class="num w-mes g">20%</td><td class="num w-tot">14%</td><td class="num w-tot">22%</td><td class="num w-tot g">16%</td></tr>
+    <tr><th class="ind">Pedidos</th><td class="num w-dia">0</td><td class="num w-dia">0</td><td class="num w-dia g">0</td><td class="num w-mes">116</td><td class="num w-mes">87</td><td class="num w-mes g">203</td><td class="num w-tot">349</td><td class="num w-tot">230</td><td class="num w-tot g">579</td></tr>
+    <tr><th class="ind">Facturación (ARS)</th><td class="num w-dia">0</td><td class="num w-dia">0</td><td class="num w-dia g">0</td><td class="num w-mes">10,1 M</td><td class="num w-mes">6,8 M</td><td class="num w-mes g">16,9 M</td><td class="num w-tot">23,6 M</td><td class="num w-tot">14,4 M</td><td class="num w-tot g">38,1 M</td></tr>
+    <tr><th class="ind">Costo IA + Meta (ARS)</th><td class="num w-dia">0</td><td class="num w-dia">0</td><td class="num w-dia g">0</td><td class="num w-mes">1,2 M</td><td class="num w-mes">496 k</td><td class="num w-mes g">1,7 M</td><td class="num w-tot">4,4 M</td><td class="num w-tot">2,0 M</td><td class="num w-tot g">6,4 M</td></tr>
+    <tr><th class="ind">Fee anit.ia (ARS)</th><td class="num w-dia">10 k</td><td class="num w-dia">10 k</td><td class="num w-dia g">20 k</td><td class="num w-mes">440 k</td><td class="num w-mes">170 k</td><td class="num w-mes g">610 k</td><td class="num w-tot">1,7 M</td><td class="num w-tot">727 k</td><td class="num w-tot g">2,4 M</td></tr>
+    <tr><th class="ind">% costo neto s/ fact. (IA + Meta)</th><td class="num w-dia">–</td><td class="num w-dia">–</td><td class="num w-dia g">–</td><td class="num w-mes">11,5%</td><td class="num w-mes">7,3%</td><td class="num w-mes g">9,8%</td><td class="num w-tot">18,6%</td><td class="num w-tot">13,8%</td><td class="num w-tot g">16,8%</td></tr>
+    <tr><th class="ind">% costo bruto s/ fact. (con fee)</th><td class="num w-dia">–</td><td class="num w-dia">–</td><td class="num w-dia g">–</td><td class="num w-mes">15,8%</td><td class="num w-mes">9,8%</td><td class="num w-mes g">13,4%</td><td class="num w-tot">25,9%</td><td class="num w-tot">18,8%</td><td class="num w-tot g">23,2%</td></tr>
+  </tbody>
+</table>
+  </div>
+
+  <h2>Evolución diaria</h2>
+  <p class="nota">Se omiten los domingos (sin actividad de campañas).</p>
+  <div class="filtros">
+    <span class="grupo-f" id="f-cta"><span class="rotulo">Cuenta</span>
+      <button class="chip-btn on" data-v="GRUPO">Grupo</button>
+      <button class="chip-btn" data-v="PALCO">PALCO</button>
+      <button class="chip-btn" data-v="PDB">PDB</button></span>
+    <span class="grupo-f" id="f-rango"><span class="rotulo">Rango</span>
+      <button class="chip-btn" data-v="7">7 días</button>
+      <button class="chip-btn on" data-v="14">14 días</button>
+      <button class="chip-btn" data-v="*">Todo</button></span>
+  </div>
+  <div class="tabla-scroll">
+    <table id="tabla-dias">
+      <thead><tr class="sub"><th class="ind">Fecha</th><th>Enviados</th><th>Entregados</th>
+        <th>Respuesta</th><th>Pedidos</th><th>Facturación</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>Capacidad de entrega K+T</h2>
+  <p class="nota">Pedidos por semana del canal K+T contra una capacidad asumida de
+  2 entregas/semana: el mes en curso (dic-26, al día 29)
+  comparado con el mismo mes del año anterior (dic-25, mes cerrado) como referencia
+  estacional. "Con actividad 12m" marca qué parte de la cartera compró algo en el último año.
+  "Reciben WA" = clientes en el padrón de envíos de Anita, y "conversión a compra" = qué
+  parte de esos hizo al menos un pedido en el mes. La fila TOTAL es promedio ponderado.</p>
+  <div class="tabla-scroll">
+<table class="kt">
+  <thead><tr class="sub"><th class="ind">&nbsp;</th><th>Clientes K+T</th>
+    <th>Con actividad 12m</th><th>Reciben WA</th><th>Ped/sem DIC-25</th>
+    <th>Ped/sem DIC-26</th><th>Conv. a compra (DIC-26)</th>
+    <th>% uso capacidad (DIC-26)</th></tr></thead>
+  <tbody>
+    <tr class="dist"><th class="ind">PALCO</th><td class="num">5.272</td><td class="num">2.096</td><td class="num">3.538</td><td class="num">0,95</td><td class="num">1,15</td><td class="num">26%</td><td class="num uso">58%</td></tr>
+    <tr class="dist"><th class="ind">PDB</th><td class="num">2.117</td><td class="num">2.075</td><td class="num">1.492</td><td class="num">0,96</td><td class="num">1,05</td><td class="num">79%</td><td class="num uso">52%</td></tr>
+    <tr class="total"><th class="ind">TOTAL GRUPO</th><td class="num">7.389</td><td class="num">4.171</td><td class="num">5.030</td><td class="num">0,95</td><td class="num">1,10</td><td class="num">42%</td><td class="num uso">55%</td></tr>
+  </tbody>
+</table>
+  </div>
+
+  <h2>Por supervisor y vendedor</h2>
+  <p class="nota">Solo las mesas comerciales, con clientes del canal K+T. Cada fila de
+  supervisor es el subtotal de su equipo y debajo van sus vendedores (36 con actividad;
+  las 7 carteras sin ningún pedido en 12 meses quedan fuera por defecto — el chip
+  "Cartera" las muestra). "Pedidos WA dic-26" son los pedidos que entraron por WhatsApp
+  en el mes en curso, atribuidos al cliente por su teléfono. Conciliación del mes: de 200 pedidos por WhatsApp del grupo, 129 figuran en esta tabla; 49 entraron desde un número fuera del padrón de envíos, 20 son de carteras administrativas fuera de estas mesas, 2 caen en carteras sin actividad (ocultas por defecto). El % de uso es sobre el
+  mes en curso: en verde ≥ 60% de la capacidad, en rojo &lt; 20%. Ordená clickeando cualquier
+  columna.</p>
+  <div class="filtros">
+    <span class="grupo-f" id="f-dist"><span class="rotulo">Distribuidor</span>
+      <button class="chip-btn on" data-v="*">Todos</button>
+      <button class="chip-btn" data-v="PALCO">PALCO</button>
+      <button class="chip-btn" data-v="PDB">PDB</button></span>
+    <span class="grupo-f"><select id="f-sup" aria-label="Supervisor"></select></span>
+    <span class="grupo-f" id="f-uso"><span class="rotulo">Uso</span>
+      <button class="chip-btn on" data-v="*">Todos</button>
+      <button class="chip-btn" data-v="bajo">&lt; 20%</button>
+      <button class="chip-btn" data-v="medio">20–60%</button>
+      <button class="chip-btn" data-v="alto">&ge; 60%</button></span>
+    <span class="grupo-f" id="f-act"><span class="rotulo">Cartera</span>
+      <button class="chip-btn on" data-v="act">Con actividad</button>
+      <button class="chip-btn" data-v="*">Incluir sin actividad</button></span>
+    <input id="f-q" type="search" placeholder="Buscar vendedor o supervisor…" aria-label="Buscar">
+  </div>
+  <div class="tabla-scroll">
+    <table id="tabla-kt">
+      <thead><tr class="sub">
+        <th class="ind" data-k="v">Mesa / vendedor</th><th data-k="c">Clientes K+T</th>
+        <th data-k="msj">Reciben WA</th><th data-k="pwa">Pedidos WA dic-26</th>
+        <th data-k="psa">Ped/sem dic-25</th><th data-k="psm">Ped/sem dic-26</th>
+        <th data-k="uso">% uso (dic-26)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p id="kt-sel"></p>
+
+  <footer>
+    Generado el 1 de enero de 2027 · anit.ia — fuentes: Meta WhatsApp,
+    Kapso y Chess ERP (canal) · ventas Chess por mes para capacidad K+T (cartera del análisis
+    de frecuencia).<br>
+    Costo Meta: lo que informa Meta por cuenta y día (ya descuenta las 1.000 respuestas
+    gratis por número y mes). Costo IA: estimado por conversación con respuesta, a precio de
+    lista. Costo neto = IA + Meta; costo bruto = IA + Meta + fee mensual de anit.ia (Grupo Palco ARS 610.000, desde septiembre), prorrateado por día calendario y repartido entre distribuidores según mensajes enviados. Pesos a TC 1.525.
+  </footer>
+</div>
+
+<script>
+const D = {"cuentas": ["PALCO", "PDB"], "capacidad": 2, "semAa": 4.428571428571429, "semMa": 4.142857142857143, "lblAa": "dic-25", "lblMa": "dic-26", "dias": [{"f": "2026-12-31", "l": "31-dic", "cta": "PALCO", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-12-31", "l": "31-dic", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-12-30", "l": "30-dic", "cta": "PALCO", "e": 26, "en": 31, "cv": 5, "p": 2, "fa": 706094.0}, {"f": "2026-12-30", "l": "30-dic", "cta": "PDB", "e": 4, "en": 4, "cv": 2, "p": 1, "fa": 20298.0}, {"f": "2026-12-29", "l": "29-dic", "cta": "PALCO", "e": 446, "en": 397, "cv": 23, "p": 2, "fa": 102720.0}, {"f": "2026-12-29", "l": "29-dic", "cta": "PDB", "e": 5, "en": 5, "cv": 1, "p": 1, "fa": 54446.0}, {"f": "2026-12-28", "l": "28-dic", "cta": "PALCO", "e": 574, "en": 502, "cv": 39, "p": 5, "fa": 389105.0}, {"f": "2026-12-28", "l": "28-dic", "cta": "PDB", "e": 251, "en": 243, "cv": 20, "p": 8, "fa": 341771.0}, {"f": "2026-12-26", "l": "26-dic", "cta": "PALCO", "e": 0, "en": 7, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-12-26", "l": "26-dic", "cta": "PDB", "e": 36, "en": 36, "cv": 10, "p": 4, "fa": 368700.0}, {"f": "2026-12-25", "l": "25-dic", "cta": "PALCO", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-12-25", "l": "25-dic", "cta": "PDB", "e": 2, "en": 2, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-12-24", "l": "24-dic", "cta": "PALCO", "e": 0, "en": 1, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-12-24", "l": "24-dic", "cta": "PDB", "e": 16, "en": 16, "cv": 4, "p": 2, "fa": 655582.0}, {"f": "2026-12-23", "l": "23-dic", "cta": "PALCO", "e": 28, "en": 28, "cv": 8, "p": 3, "fa": 237588.0}, {"f": "2026-12-23", "l": "23-dic", "cta": "PDB", "e": 160, "en": 159, "cv": 13, "p": 2, "fa": 107926.0}, {"f": "2026-12-22", "l": "22-dic", "cta": "PALCO", "e": 218, "en": 206, "cv": 22, "p": 3, "fa": 222272.0}, {"f": "2026-12-22", "l": "22-dic", "cta": "PDB", "e": 211, "en": 204, "cv": 13, "p": 3, "fa": 465296.0}, {"f": "2026-12-21", "l": "21-dic", "cta": "PALCO", "e": 547, "en": 511, "cv": 42, "p": 16, "fa": 2114968.0}, {"f": "2026-12-21", "l": "21-dic", "cta": "PDB", "e": 253, "en": 245, "cv": 17, "p": 7, "fa": 643316.0}, {"f": "2026-12-19", "l": "19-dic", "cta": "PALCO", "e": 427, "en": 393, "cv": 22, "p": 3, "fa": 316768.0}, {"f": "2026-12-19", "l": "19-dic", "cta": "PDB", "e": 277, "en": 268, "cv": 32, "p": 4, "fa": 190268.0}, {"f": "2026-12-18", "l": "18-dic", "cta": "PALCO", "e": 224, "en": 214, "cv": 17, "p": 2, "fa": 114825.0}, {"f": "2026-12-18", "l": "18-dic", "cta": "PDB", "e": 218, "en": 212, "cv": 9, "p": 2, "fa": 80275.0}, {"f": "2026-12-17", "l": "17-dic", "cta": "PALCO", "e": 443, "en": 418, "cv": 28, "p": 9, "fa": 668048.0}, {"f": "2026-12-17", "l": "17-dic", "cta": "PDB", "e": 188, "en": 179, "cv": 10, "p": 1, "fa": 22218.0}, {"f": "2026-12-16", "l": "16-dic", "cta": "PALCO", "e": 533, "en": 474, "cv": 30, "p": 10, "fa": 672125.0}, {"f": "2026-12-16", "l": "16-dic", "cta": "PDB", "e": 193, "en": 190, "cv": 16, "p": 4, "fa": 85941.0}, {"f": "2026-12-15", "l": "15-dic", "cta": "PALCO", "e": 420, "en": 370, "cv": 19, "p": 0, "fa": 0.0}, {"f": "2026-12-15", "l": "15-dic", "cta": "PDB", "e": 245, "en": 232, "cv": 14, "p": 6, "fa": 195621.0}, {"f": "2026-12-14", "l": "14-dic", "cta": "PALCO", "e": 748, "en": 669, "cv": 45, "p": 12, "fa": 1186383.0}, {"f": "2026-12-14", "l": "14-dic", "cta": "PDB", "e": 238, "en": 232, "cv": 12, "p": 6, "fa": 313918.0}, {"f": "2026-12-12", "l": "12-dic", "cta": "PALCO", "e": 829, "en": 731, "cv": 47, "p": 5, "fa": 299914.0}, {"f": "2026-12-12", "l": "12-dic", "cta": "PDB", "e": 300, "en": 291, "cv": 20, "p": 6, "fa": 284673.0}, {"f": "2026-12-11", "l": "11-dic", "cta": "PALCO", "e": 502, "en": 436, "cv": 23, "p": 4, "fa": 128698.0}, {"f": "2026-12-11", "l": "11-dic", "cta": "PDB", "e": 270, "en": 259, "cv": 16, "p": 6, "fa": 332772.0}, {"f": "2026-12-10", "l": "10-dic", "cta": "PALCO", "e": 670, "en": 611, "cv": 41, "p": 8, "fa": 399592.0}, {"f": "2026-12-10", "l": "10-dic", "cta": "PDB", "e": 246, "en": 233, "cv": 15, "p": 2, "fa": 75011.0}, {"f": "2026-12-09", "l": "9-dic", "cta": "PALCO", "e": 604, "en": 548, "cv": 35, "p": 10, "fa": 928404.0}, {"f": "2026-12-09", "l": "9-dic", "cta": "PDB", "e": 165, "en": 164, "cv": 9, "p": 2, "fa": 70501.0}, {"f": "2026-12-08", "l": "8-dic", "cta": "PALCO", "e": 496, "en": 434, "cv": 25, "p": 1, "fa": 47912.0}, {"f": "2026-12-08", "l": "8-dic", "cta": "PDB", "e": 263, "en": 255, "cv": 20, "p": 2, "fa": 78463.0}, {"f": "2026-12-07", "l": "7-dic", "cta": "PALCO", "e": 770, "en": 697, "cv": 43, "p": 9, "fa": 896733.0}, {"f": "2026-12-07", "l": "7-dic", "cta": "PDB", "e": 249, "en": 238, "cv": 18, "p": 4, "fa": 221693.0}, {"f": "2026-12-05", "l": "5-dic", "cta": "PALCO", "e": 848, "en": 746, "cv": 46, "p": 3, "fa": 169180.0}, {"f": "2026-12-05", "l": "5-dic", "cta": "PDB", "e": 8, "en": 8, "cv": 2, "p": 2, "fa": 78469.0}, {"f": "2026-12-04", "l": "4-dic", "cta": "PALCO", "e": 524, "en": 463, "cv": 36, "p": 3, "fa": 102792.0}, {"f": "2026-12-04", "l": "4-dic", "cta": "PDB", "e": 5, "en": 5, "cv": 3, "p": 0, "fa": 0.0}, {"f": "2026-12-03", "l": "3-dic", "cta": "PALCO", "e": 716, "en": 652, "cv": 69, "p": 4, "fa": 176658.0}, {"f": "2026-12-03", "l": "3-dic", "cta": "PDB", "e": 24, "en": 25, "cv": 12, "p": 0, "fa": 0.0}, {"f": "2026-12-02", "l": "2-dic", "cta": "PALCO", "e": 135, "en": 129, "cv": 8, "p": 1, "fa": 109765.0}, {"f": "2026-12-02", "l": "2-dic", "cta": "PDB", "e": 115, "en": 113, "cv": 8, "p": 1, "fa": 11357.0}, {"f": "2026-12-01", "l": "1-dic", "cta": "PALCO", "e": 208, "en": 198, "cv": 17, "p": 0, "fa": 0.0}, {"f": "2026-12-01", "l": "1-dic", "cta": "PDB", "e": 212, "en": 206, "cv": 19, "p": 3, "fa": 61516.0}, {"f": "2026-11-30", "l": "30-nov", "cta": "PALCO", "e": 410, "en": 387, "cv": 32, "p": 6, "fa": 476343.0}, {"f": "2026-11-30", "l": "30-nov", "cta": "PDB", "e": 209, "en": 204, "cv": 17, "p": 2, "fa": 90435.0}, {"f": "2026-11-28", "l": "28-nov", "cta": "PALCO", "e": 795, "en": 715, "cv": 56, "p": 7, "fa": 640994.0}, {"f": "2026-11-28", "l": "28-nov", "cta": "PDB", "e": 271, "en": 263, "cv": 22, "p": 3, "fa": 101331.0}, {"f": "2026-11-27", "l": "27-nov", "cta": "PALCO", "e": 428, "en": 383, "cv": 30, "p": 6, "fa": 468082.0}, {"f": "2026-11-27", "l": "27-nov", "cta": "PDB", "e": 205, "en": 196, "cv": 8, "p": 3, "fa": 86752.0}, {"f": "2026-11-26", "l": "26-nov", "cta": "PALCO", "e": 348, "en": 321, "cv": 26, "p": 6, "fa": 533749.0}, {"f": "2026-11-26", "l": "26-nov", "cta": "PDB", "e": 172, "en": 165, "cv": 11, "p": 0, "fa": 0.0}, {"f": "2026-11-25", "l": "25-nov", "cta": "PALCO", "e": 211, "en": 202, "cv": 20, "p": 4, "fa": 340101.0}, {"f": "2026-11-25", "l": "25-nov", "cta": "PDB", "e": 41, "en": 41, "cv": 4, "p": 1, "fa": 107444.0}, {"f": "2026-11-24", "l": "24-nov", "cta": "PALCO", "e": 201, "en": 188, "cv": 12, "p": 1, "fa": 338362.0}, {"f": "2026-11-24", "l": "24-nov", "cta": "PDB", "e": 223, "en": 217, "cv": 23, "p": 4, "fa": 268466.0}, {"f": "2026-11-23", "l": "23-nov", "cta": "PALCO", "e": 10, "en": 13, "cv": 7, "p": 0, "fa": 0.0}, {"f": "2026-11-23", "l": "23-nov", "cta": "PDB", "e": 6, "en": 6, "cv": 2, "p": 1, "fa": 178398.0}, {"f": "2026-11-21", "l": "21-nov", "cta": "PALCO", "e": 8, "en": 9, "cv": 5, "p": 0, "fa": 0.0}, {"f": "2026-11-21", "l": "21-nov", "cta": "PDB", "e": 5, "en": 5, "cv": 3, "p": 0, "fa": 0.0}, {"f": "2026-11-20", "l": "20-nov", "cta": "PALCO", "e": 256, "en": 241, "cv": 24, "p": 2, "fa": 257995.0}, {"f": "2026-11-20", "l": "20-nov", "cta": "PDB", "e": 210, "en": 202, "cv": 17, "p": 1, "fa": 17341.0}, {"f": "2026-11-19", "l": "19-nov", "cta": "PALCO", "e": 338, "en": 318, "cv": 28, "p": 4, "fa": 271037.0}, {"f": "2026-11-19", "l": "19-nov", "cta": "PDB", "e": 200, "en": 193, "cv": 19, "p": 3, "fa": 339848.0}, {"f": "2026-11-18", "l": "18-nov", "cta": "PALCO", "e": 304, "en": 269, "cv": 20, "p": 1, "fa": 46153.0}, {"f": "2026-11-18", "l": "18-nov", "cta": "PDB", "e": 106, "en": 104, "cv": 3, "p": 0, "fa": 0.0}, {"f": "2026-11-17", "l": "17-nov", "cta": "PALCO", "e": 354, "en": 316, "cv": 20, "p": 0, "fa": 0.0}, {"f": "2026-11-17", "l": "17-nov", "cta": "PDB", "e": 122, "en": 116, "cv": 5, "p": 1, "fa": 171169.0}, {"f": "2026-11-16", "l": "16-nov", "cta": "PALCO", "e": 497, "en": 445, "cv": 36, "p": 1, "fa": 65530.0}, {"f": "2026-11-16", "l": "16-nov", "cta": "PDB", "e": 141, "en": 137, "cv": 7, "p": 1, "fa": 346675.0}, {"f": "2026-11-14", "l": "14-nov", "cta": "PALCO", "e": 749, "en": 677, "cv": 51, "p": 9, "fa": 825188.0}, {"f": "2026-11-14", "l": "14-nov", "cta": "PDB", "e": 220, "en": 211, "cv": 8, "p": 2, "fa": 241209.0}, {"f": "2026-11-13", "l": "13-nov", "cta": "PALCO", "e": 330, "en": 291, "cv": 18, "p": 4, "fa": 164492.0}, {"f": "2026-11-13", "l": "13-nov", "cta": "PDB", "e": 166, "en": 160, "cv": 6, "p": 1, "fa": 25309.0}, {"f": "2026-11-12", "l": "12-nov", "cta": "PALCO", "e": 510, "en": 469, "cv": 26, "p": 7, "fa": 577013.0}, {"f": "2026-11-12", "l": "12-nov", "cta": "PDB", "e": 152, "en": 145, "cv": 10, "p": 2, "fa": 145608.0}, {"f": "2026-11-11", "l": "11-nov", "cta": "PALCO", "e": 0, "en": 3, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-11-11", "l": "11-nov", "cta": "PDB", "e": 127, "en": 126, "cv": 7, "p": 0, "fa": 0.0}, {"f": "2026-11-10", "l": "10-nov", "cta": "PALCO", "e": 19, "en": 24, "cv": 4, "p": 1, "fa": 42861.0}, {"f": "2026-11-10", "l": "10-nov", "cta": "PDB", "e": 206, "en": 200, "cv": 9, "p": 3, "fa": 188834.0}, {"f": "2026-11-09", "l": "9-nov", "cta": "PALCO", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-11-09", "l": "9-nov", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-11-07", "l": "7-nov", "cta": "PALCO", "e": 10, "en": 15, "cv": 5, "p": 0, "fa": 0.0}, {"f": "2026-11-07", "l": "7-nov", "cta": "PDB", "e": 3, "en": 3, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-11-06", "l": "6-nov", "cta": "PALCO", "e": 353, "en": 308, "cv": 18, "p": 3, "fa": 343099.0}, {"f": "2026-11-06", "l": "6-nov", "cta": "PDB", "e": 214, "en": 206, "cv": 7, "p": 0, "fa": 0.0}, {"f": "2026-11-05", "l": "5-nov", "cta": "PALCO", "e": 567, "en": 521, "cv": 33, "p": 6, "fa": 333156.0}, {"f": "2026-11-05", "l": "5-nov", "cta": "PDB", "e": 194, "en": 182, "cv": 5, "p": 2, "fa": 138342.0}, {"f": "2026-11-04", "l": "4-nov", "cta": "PALCO", "e": 306, "en": 275, "cv": 16, "p": 0, "fa": 0.0}, {"f": "2026-11-04", "l": "4-nov", "cta": "PDB", "e": 13, "en": 13, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-11-03", "l": "3-nov", "cta": "PALCO", "e": 254, "en": 233, "cv": 9, "p": 0, "fa": 0.0}, {"f": "2026-11-03", "l": "3-nov", "cta": "PDB", "e": 189, "en": 183, "cv": 6, "p": 1, "fa": 70633.0}, {"f": "2026-11-02", "l": "2-nov", "cta": "PALCO", "e": 429, "en": 384, "cv": 11, "p": 0, "fa": 0.0}, {"f": "2026-11-02", "l": "2-nov", "cta": "PDB", "e": 183, "en": 178, "cv": 6, "p": 1, "fa": 38914.0}, {"f": "2026-10-31", "l": "31-oct", "cta": "PALCO", "e": 222, "en": 186, "cv": 6, "p": 0, "fa": 0.0}, {"f": "2026-10-31", "l": "31-oct", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-30", "l": "30-oct", "cta": "PALCO", "e": 126, "en": 102, "cv": 5, "p": 0, "fa": 0.0}, {"f": "2026-10-30", "l": "30-oct", "cta": "PDB", "e": 3, "en": 3, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-29", "l": "29-oct", "cta": "PALCO", "e": 494, "en": 449, "cv": 11, "p": 3, "fa": 220548.0}, {"f": "2026-10-29", "l": "29-oct", "cta": "PDB", "e": 158, "en": 150, "cv": 2, "p": 1, "fa": 28563.0}, {"f": "2026-10-28", "l": "28-oct", "cta": "PALCO", "e": 346, "en": 321, "cv": 11, "p": 4, "fa": 251906.0}, {"f": "2026-10-28", "l": "28-oct", "cta": "PDB", "e": 112, "en": 110, "cv": 3, "p": 0, "fa": 0.0}, {"f": "2026-10-27", "l": "27-oct", "cta": "PALCO", "e": 348, "en": 311, "cv": 11, "p": 0, "fa": 0.0}, {"f": "2026-10-27", "l": "27-oct", "cta": "PDB", "e": 181, "en": 178, "cv": 6, "p": 0, "fa": 0.0}, {"f": "2026-10-26", "l": "26-oct", "cta": "PALCO", "e": 505, "en": 455, "cv": 20, "p": 2, "fa": 57474.0}, {"f": "2026-10-26", "l": "26-oct", "cta": "PDB", "e": 177, "en": 171, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-24", "l": "24-oct", "cta": "PALCO", "e": 676, "en": 607, "cv": 25, "p": 1, "fa": 35737.0}, {"f": "2026-10-24", "l": "24-oct", "cta": "PDB", "e": 265, "en": 251, "cv": 8, "p": 1, "fa": 20817.0}, {"f": "2026-10-23", "l": "23-oct", "cta": "PALCO", "e": 337, "en": 294, "cv": 15, "p": 0, "fa": 0.0}, {"f": "2026-10-23", "l": "23-oct", "cta": "PDB", "e": 225, "en": 216, "cv": 8, "p": 1, "fa": 17630.0}, {"f": "2026-10-22", "l": "22-oct", "cta": "PALCO", "e": 498, "en": 458, "cv": 29, "p": 4, "fa": 230093.56}, {"f": "2026-10-22", "l": "22-oct", "cta": "PDB", "e": 176, "en": 163, "cv": 2, "p": 1, "fa": 30225.0}, {"f": "2026-10-21", "l": "21-oct", "cta": "PALCO", "e": 310, "en": 280, "cv": 18, "p": 2, "fa": 57940.0}, {"f": "2026-10-21", "l": "21-oct", "cta": "PDB", "e": 130, "en": 128, "cv": 7, "p": 0, "fa": 0.0}, {"f": "2026-10-20", "l": "20-oct", "cta": "PALCO", "e": 346, "en": 309, "cv": 24, "p": 1, "fa": 23644.0}, {"f": "2026-10-20", "l": "20-oct", "cta": "PDB", "e": 221, "en": 215, "cv": 17, "p": 3, "fa": 87822.0}, {"f": "2026-10-19", "l": "19-oct", "cta": "PALCO", "e": 535, "en": 484, "cv": 38, "p": 2, "fa": 89335.0}, {"f": "2026-10-19", "l": "19-oct", "cta": "PDB", "e": 204, "en": 198, "cv": 14, "p": 1, "fa": 22238.0}, {"f": "2026-10-17", "l": "17-oct", "cta": "PALCO", "e": 755, "en": 680, "cv": 45, "p": 1, "fa": 17601.55}, {"f": "2026-10-17", "l": "17-oct", "cta": "PDB", "e": 256, "en": 245, "cv": 11, "p": 1, "fa": 67736.32}, {"f": "2026-10-16", "l": "16-oct", "cta": "PALCO", "e": 161, "en": 133, "cv": 13, "p": 0, "fa": 0.0}, {"f": "2026-10-16", "l": "16-oct", "cta": "PDB", "e": 15, "en": 15, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-15", "l": "15-oct", "cta": "PALCO", "e": 431, "en": 400, "cv": 28, "p": 3, "fa": 74775.0}, {"f": "2026-10-15", "l": "15-oct", "cta": "PDB", "e": 208, "en": 194, "cv": 11, "p": 2, "fa": 85879.70999999999}, {"f": "2026-10-14", "l": "14-oct", "cta": "PALCO", "e": 264, "en": 250, "cv": 17, "p": 3, "fa": 373804.0}, {"f": "2026-10-14", "l": "14-oct", "cta": "PDB", "e": 2, "en": 2, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-13", "l": "13-oct", "cta": "PALCO", "e": 7, "en": 7, "cv": 5, "p": 0, "fa": 0.0}, {"f": "2026-10-13", "l": "13-oct", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-12", "l": "12-oct", "cta": "PALCO", "e": 1, "en": 1, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-12", "l": "12-oct", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-10", "l": "10-oct", "cta": "PALCO", "e": 2, "en": 2, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-10", "l": "10-oct", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-09", "l": "9-oct", "cta": "PALCO", "e": 8, "en": 8, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-09", "l": "9-oct", "cta": "PDB", "e": 2, "en": 2, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-08", "l": "8-oct", "cta": "PALCO", "e": 12, "en": 12, "cv": 3, "p": 1, "fa": 139145.59}, {"f": "2026-10-08", "l": "8-oct", "cta": "PDB", "e": 3, "en": 3, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-07", "l": "7-oct", "cta": "PALCO", "e": 2, "en": 2, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-07", "l": "7-oct", "cta": "PDB", "e": 9, "en": 9, "cv": 5, "p": 1, "fa": 21320.0}, {"f": "2026-10-06", "l": "6-oct", "cta": "PALCO", "e": 10, "en": 10, "cv": 2, "p": 1, "fa": 40947.0}, {"f": "2026-10-06", "l": "6-oct", "cta": "PDB", "e": 4, "en": 4, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-05", "l": "5-oct", "cta": "PALCO", "e": 3, "en": 3, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-05", "l": "5-oct", "cta": "PDB", "e": 6, "en": 9, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-10-03", "l": "3-oct", "cta": "PALCO", "e": 0, "en": 1, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-03", "l": "3-oct", "cta": "PDB", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-10-02", "l": "2-oct", "cta": "PALCO", "e": 2, "en": 4, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-02", "l": "2-oct", "cta": "PDB", "e": 4, "en": 4, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-10-01", "l": "1-oct", "cta": "PALCO", "e": 200, "en": 190, "cv": 14, "p": 1, "fa": 37654.0}, {"f": "2026-10-01", "l": "1-oct", "cta": "PDB", "e": 206, "en": 192, "cv": 6, "p": 1, "fa": 21320.0}, {"f": "2026-09-30", "l": "30-sep", "cta": "PALCO", "e": 262, "en": 254, "cv": 22, "p": 4, "fa": 143781.0}, {"f": "2026-09-30", "l": "30-sep", "cta": "PDB", "e": 174, "en": 170, "cv": 9, "p": 1, "fa": 45115.0}, {"f": "2026-09-29", "l": "29-sep", "cta": "PALCO", "e": 280, "en": 267, "cv": 6, "p": 1, "fa": 42270.0}, {"f": "2026-09-29", "l": "29-sep", "cta": "PDB", "e": 184, "en": 181, "cv": 6, "p": 1, "fa": 37713.0}, {"f": "2026-09-28", "l": "28-sep", "cta": "PALCO", "e": 521, "en": 476, "cv": 24, "p": 9, "fa": 340133.0}, {"f": "2026-09-28", "l": "28-sep", "cta": "PDB", "e": 221, "en": 214, "cv": 8, "p": 2, "fa": 98656.0}, {"f": "2026-09-26", "l": "26-sep", "cta": "PALCO", "e": 708, "en": 663, "cv": 33, "p": 7, "fa": 365515.0}, {"f": "2026-09-26", "l": "26-sep", "cta": "PDB", "e": 278, "en": 266, "cv": 4, "p": 2, "fa": 98655.98000000001}, {"f": "2026-09-25", "l": "25-sep", "cta": "PALCO", "e": 332, "en": 306, "cv": 16, "p": 3, "fa": 112083.0}, {"f": "2026-09-25", "l": "25-sep", "cta": "PDB", "e": 289, "en": 275, "cv": 17, "p": 5, "fa": 224460.0}, {"f": "2026-09-24", "l": "24-sep", "cta": "PALCO", "e": 475, "en": 442, "cv": 25, "p": 8, "fa": 312895.0}, {"f": "2026-09-24", "l": "24-sep", "cta": "PDB", "e": 214, "en": 202, "cv": 11, "p": 3, "fa": 83268.0}, {"f": "2026-09-23", "l": "23-sep", "cta": "PALCO", "e": 1, "en": 2, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-09-23", "l": "23-sep", "cta": "PDB", "e": 174, "en": 171, "cv": 11, "p": 3, "fa": 99309.0}, {"f": "2026-09-22", "l": "22-sep", "cta": "PALCO", "e": 283, "en": 267, "cv": 12, "p": 1, "fa": 17179.0}, {"f": "2026-09-22", "l": "22-sep", "cta": "PDB", "e": 218, "en": 212, "cv": 8, "p": 1, "fa": 21320.0}, {"f": "2026-09-21", "l": "21-sep", "cta": "PALCO", "e": 616, "en": 559, "cv": 30, "p": 5, "fa": 157083.0}, {"f": "2026-09-21", "l": "21-sep", "cta": "PDB", "e": 241, "en": 234, "cv": 11, "p": 3, "fa": 104957.0}, {"f": "2026-09-19", "l": "19-sep", "cta": "PALCO", "e": 861, "en": 781, "cv": 35, "p": 10, "fa": 474880.0}, {"f": "2026-09-19", "l": "19-sep", "cta": "PDB", "e": 311, "en": 299, "cv": 15, "p": 5, "fa": 116106.23999999999}, {"f": "2026-09-18", "l": "18-sep", "cta": "PALCO", "e": 393, "en": 349, "cv": 17, "p": 2, "fa": 75308.0}, {"f": "2026-09-18", "l": "18-sep", "cta": "PDB", "e": 276, "en": 264, "cv": 12, "p": 2, "fa": 58502.56}, {"f": "2026-09-17", "l": "17-sep", "cta": "PALCO", "e": 582, "en": 535, "cv": 30, "p": 7, "fa": 201182.0}, {"f": "2026-09-17", "l": "17-sep", "cta": "PDB", "e": 361, "en": 348, "cv": 43, "p": 22, "fa": 838837.28}, {"f": "2026-09-16", "l": "16-sep", "cta": "PALCO", "e": 341, "en": 314, "cv": 24, "p": 4, "fa": 90011.0}, {"f": "2026-09-16", "l": "16-sep", "cta": "PDB", "e": 216, "en": 212, "cv": 29, "p": 13, "fa": 480349.26}, {"f": "2026-09-15", "l": "15-sep", "cta": "PALCO", "e": 434, "en": 401, "cv": 17, "p": 4, "fa": 144019.0}, {"f": "2026-09-15", "l": "15-sep", "cta": "PDB", "e": 291, "en": 290, "cv": 34, "p": 14, "fa": 773890.28}, {"f": "2026-09-14", "l": "14-sep", "cta": "PALCO", "e": 611, "en": 562, "cv": 29, "p": 9, "fa": 203404.9}, {"f": "2026-09-14", "l": "14-sep", "cta": "PDB", "e": 268, "en": 263, "cv": 23, "p": 8, "fa": 705764.0}, {"f": "2026-09-12", "l": "12-sep", "cta": "PALCO", "e": 1448, "en": 1312, "cv": 54, "p": 11, "fa": 467783.0}, {"f": "2026-09-12", "l": "12-sep", "cta": "PDB", "e": 264, "en": 252, "cv": 4, "p": 0, "fa": 0.0}, {"f": "2026-09-11", "l": "11-sep", "cta": "PALCO", "e": 430, "en": 386, "cv": 29, "p": 7, "fa": 273643.0}, {"f": "2026-09-11", "l": "11-sep", "cta": "PDB", "e": 259, "en": 249, "cv": 9, "p": 1, "fa": 37714.0}, {"f": "2026-09-10", "l": "10-sep", "cta": "PALCO", "e": 610, "en": 569, "cv": 45, "p": 6, "fa": 251675.0}, {"f": "2026-09-10", "l": "10-sep", "cta": "PDB", "e": 228, "en": 218, "cv": 5, "p": 0, "fa": 0.0}, {"f": "2026-09-09", "l": "9-sep", "cta": "PALCO", "e": 143, "en": 136, "cv": 11, "p": 1, "fa": 22956.0}, {"f": "2026-09-09", "l": "9-sep", "cta": "PDB", "e": 147, "en": 143, "cv": 6, "p": 0, "fa": 0.0}, {"f": "2026-09-08", "l": "8-sep", "cta": "PALCO", "e": 503, "en": 468, "cv": 37, "p": 5, "fa": 281355.0}, {"f": "2026-09-08", "l": "8-sep", "cta": "PDB", "e": 217, "en": 212, "cv": 7, "p": 1, "fa": 112295.0}, {"f": "2026-09-07", "l": "7-sep", "cta": "PALCO", "e": 629, "en": 580, "cv": 40, "p": 4, "fa": 106739.33}, {"f": "2026-09-07", "l": "7-sep", "cta": "PDB", "e": 213, "en": 209, "cv": 16, "p": 0, "fa": 0.0}, {"f": "2026-09-05", "l": "5-sep", "cta": "PALCO", "e": 789, "en": 723, "cv": 43, "p": 1, "fa": 76025.0}, {"f": "2026-09-05", "l": "5-sep", "cta": "PDB", "e": 269, "en": 259, "cv": 6, "p": 0, "fa": 0.0}, {"f": "2026-09-04", "l": "4-sep", "cta": "PALCO", "e": 407, "en": 365, "cv": 16, "p": 0, "fa": 0.0}, {"f": "2026-09-04", "l": "4-sep", "cta": "PDB", "e": 274, "en": 264, "cv": 16, "p": 3, "fa": 134195.0}, {"f": "2026-09-03", "l": "3-sep", "cta": "PALCO", "e": 579, "en": 535, "cv": 27, "p": 1, "fa": 44126.0}, {"f": "2026-09-03", "l": "3-sep", "cta": "PDB", "e": 238, "en": 230, "cv": 8, "p": 2, "fa": 150856.0}, {"f": "2026-09-02", "l": "2-sep", "cta": "PALCO", "e": 356, "en": 325, "cv": 27, "p": 5, "fa": 173910.56}, {"f": "2026-09-02", "l": "2-sep", "cta": "PDB", "e": 133, "en": 131, "cv": 3, "p": 0, "fa": 0.0}, {"f": "2026-09-01", "l": "1-sep", "cta": "PALCO", "e": 417, "en": 391, "cv": 14, "p": 1, "fa": 95348.0}, {"f": "2026-09-01", "l": "1-sep", "cta": "PDB", "e": 226, "en": 220, "cv": 11, "p": 1, "fa": 36816.0}, {"f": "2026-08-31", "l": "31-ago", "cta": "PALCO", "e": 651, "en": 605, "cv": 60, "p": 3, "fa": 158687.81}, {"f": "2026-08-31", "l": "31-ago", "cta": "PDB", "e": 16, "en": 16, "cv": 2, "p": 1, "fa": 44777.0}, {"f": "2026-08-29", "l": "29-ago", "cta": "PALCO", "e": 695, "en": 637, "cv": 37, "p": 1, "fa": 25890.0}, {"f": "2026-08-29", "l": "29-ago", "cta": "PDB", "e": 1, "en": 1, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-08-28", "l": "28-ago", "cta": "PALCO", "e": 470, "en": 431, "cv": 32, "p": 3, "fa": 494444.05}, {"f": "2026-08-28", "l": "28-ago", "cta": "PDB", "e": 275, "en": 269, "cv": 19, "p": 2, "fa": 283265.0}, {"f": "2026-08-27", "l": "27-ago", "cta": "PALCO", "e": 625, "en": 586, "cv": 46, "p": 5, "fa": 340069.0}, {"f": "2026-08-27", "l": "27-ago", "cta": "PDB", "e": 238, "en": 233, "cv": 9, "p": 1, "fa": 35492.0}, {"f": "2026-08-26", "l": "26-ago", "cta": "PALCO", "e": 338, "en": 311, "cv": 27, "p": 5, "fa": 288725.46}, {"f": "2026-08-26", "l": "26-ago", "cta": "PDB", "e": 162, "en": 157, "cv": 8, "p": 0, "fa": 0.0}, {"f": "2026-08-25", "l": "25-ago", "cta": "PALCO", "e": 412, "en": 383, "cv": 24, "p": 2, "fa": 225875.0}, {"f": "2026-08-25", "l": "25-ago", "cta": "PDB", "e": 217, "en": 212, "cv": 14, "p": 0, "fa": 0.0}, {"f": "2026-08-24", "l": "24-ago", "cta": "PALCO", "e": 19, "en": 19, "cv": 7, "p": 1, "fa": 107123.0}, {"f": "2026-08-24", "l": "24-ago", "cta": "PDB", "e": 2, "en": 2, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-08-22", "l": "22-ago", "cta": "PALCO", "e": 806, "en": 747, "cv": 49, "p": 0, "fa": 0.0}, {"f": "2026-08-22", "l": "22-ago", "cta": "PDB", "e": 277, "en": 269, "cv": 16, "p": 1, "fa": 68780.0}, {"f": "2026-08-21", "l": "21-ago", "cta": "PALCO", "e": 7, "en": 7, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-08-21", "l": "21-ago", "cta": "PDB", "e": 1, "en": 2, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-08-20", "l": "20-ago", "cta": "PALCO", "e": 6, "en": 6, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-08-20", "l": "20-ago", "cta": "PDB", "e": 1, "en": 2, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-08-19", "l": "19-ago", "cta": "PALCO", "e": 76, "en": 74, "cv": 4, "p": 0, "fa": 0.0}, {"f": "2026-08-19", "l": "19-ago", "cta": "PDB", "e": 86, "en": 83, "cv": 4, "p": 0, "fa": 0.0}, {"f": "2026-08-18", "l": "18-ago", "cta": "PALCO", "e": 64, "en": 60, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-08-18", "l": "18-ago", "cta": "PDB", "e": 102, "en": 96, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-08-17", "l": "17-ago", "cta": "PALCO", "e": 0, "en": 0, "cv": 0, "p": 0, "fa": 0.0}, {"f": "2026-08-17", "l": "17-ago", "cta": "PDB", "e": 3, "en": 3, "cv": 1, "p": 0, "fa": 0.0}, {"f": "2026-08-15", "l": "15-ago", "cta": "PALCO", "e": 58, "en": 55, "cv": 2, "p": 0, "fa": 0.0}, {"f": "2026-08-15", "l": "15-ago", "cta": "PDB", "e": 94, "en": 93, "cv": 1, "p": 0, "fa": 0.0}], "kt": [{"d": "PALCO", "s": "GIAN FONTANA", "v": "GONZALO IRIARTE", "c": 140, "a": 105, "paa": 203, "pma": 246, "aaa": 56, "ama": 74, "msj": 101, "pwa": 4}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "DAIANA MAIDA", "c": 144, "a": 142, "paa": 555, "pma": 533, "aaa": 113, "ama": 118, "msj": 109, "pwa": 20}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "PABLO GARCIA", "c": 321, "a": 259, "paa": 900, "pma": 908, "aaa": 211, "ama": 202, "msj": 217, "pwa": 5}, {"d": "PALCO", "s": "GIAN FONTANA", "v": "EZEQUIEL CARDOZO", "c": 72, "a": 41, "paa": 114, "pma": 153, "aaa": 28, "ama": 32, "msj": 48, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "HECTOR SILVERO", "c": 174, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 111, "pwa": 0}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "SANTIAGO VENIALGO", "c": 171, "a": 2, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 99, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "ANDREA BITTENCOURT", "c": 238, "a": 6, "paa": 7, "pma": 6, "aaa": 4, "ama": 3, "msj": 163, "pwa": 1}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "EDITH RODRIGUEZ", "c": 174, "a": 1, "paa": 0, "pma": 3, "aaa": 0, "ama": 1, "msj": 101, "pwa": 0}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "FACUNDO ALBANESI", "c": 127, "a": 121, "paa": 418, "pma": 501, "aaa": 106, "ama": 108, "msj": 75, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "FELIPE SMECCA", "c": 118, "a": 1, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 71, "pwa": 1}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "RODRIGO VILLARROEL", "c": 164, "a": 3, "paa": 0, "pma": 1, "aaa": 0, "ama": 1, "msj": 101, "pwa": 1}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "SOLEDAD BEA", "c": 108, "a": 74, "paa": 184, "pma": 165, "aaa": 46, "ama": 38, "msj": 82, "pwa": 9}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "MATIAS RIVAROLA", "c": 152, "a": 151, "paa": 582, "pma": 501, "aaa": 138, "ama": 129, "msj": 106, "pwa": 1}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "LUCAS FERNANDEZ", "c": 141, "a": 140, "paa": 608, "pma": 629, "aaa": 133, "ama": 135, "msj": 84, "pwa": 0}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "BRAIAN ABREGU", "c": 161, "a": 159, "paa": 491, "pma": 544, "aaa": 125, "ama": 130, "msj": 119, "pwa": 5}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "MATEO NUÑEZ", "c": 94, "a": 56, "paa": 108, "pma": 145, "aaa": 29, "ama": 32, "msj": 81, "pwa": 2}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "NAHUEL MACIEL", "c": 90, "a": 88, "paa": 258, "pma": 331, "aaa": 62, "ama": 75, "msj": 54, "pwa": 0}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "ALEX KOLLETH", "c": 54, "a": 54, "paa": 185, "pma": 166, "aaa": 52, "ama": 44, "msj": 45, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "NATALIA FRAGA", "c": 270, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 202, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "TOMAS PASCUAL", "c": 202, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 128, "pwa": 1}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "LUCIANO DICREDICO", "c": 186, "a": 3, "paa": 2, "pma": 2, "aaa": 1, "ama": 2, "msj": 107, "pwa": 1}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "JUAN HERNANDEZ", "c": 140, "a": 137, "paa": 293, "pma": 319, "aaa": 110, "ama": 105, "msj": 123, "pwa": 1}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "DIEGO MARIOTTO", "c": 186, "a": 186, "paa": 649, "pma": 562, "aaa": 161, "ama": 151, "msj": 163, "pwa": 14}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "RICARDO FOLCO", "c": 195, "a": 1, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 121, "pwa": 0}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "CECILIA CAPONINI", "c": 154, "a": 152, "paa": 600, "pma": 636, "aaa": 119, "ama": 132, "msj": 97, "pwa": 1}, {"d": "PALCO", "s": "GIAN FONTANA", "v": "ABRIL HERRERA", "c": 121, "a": 97, "paa": 216, "pma": 259, "aaa": 63, "ama": 64, "msj": 84, "pwa": 4}, {"d": "PALCO", "s": "GIAN FONTANA", "v": "EDUARDO VILLEGAS", "c": 1, "a": 1, "paa": 6, "pma": 10, "aaa": 1, "ama": 1, "msj": 0, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "ERIKA CHOCOBAR", "c": 179, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 123, "pwa": 0}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "ALEJANDRO VALLEJOS", "c": 101, "a": 71, "paa": 165, "pma": 242, "aaa": 44, "ama": 50, "msj": 71, "pwa": 0}, {"d": "PALCO", "s": "GERARDO QUINTANA", "v": "CRISTIAN CARRASCO", "c": 123, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 68, "pwa": 0}, {"d": "PALCO", "s": "GIAN FONTANA", "v": "SANTIAGO SALVATIERRA", "c": 510, "a": 417, "paa": 1286, "pma": 1591, "aaa": 313, "ama": 333, "msj": 393, "pwa": 10}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "LEONARDO FERRO", "c": 171, "a": 169, "paa": 588, "pma": 636, "aaa": 146, "ama": 146, "msj": 134, "pwa": 9}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "LUCIANO PEREZ", "c": 181, "a": 177, "paa": 526, "pma": 617, "aaa": 132, "ama": 144, "msj": 135, "pwa": 2}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "GERALDINE VALDEZ", "c": 122, "a": 91, "paa": 187, "pma": 278, "aaa": 52, "ama": 59, "msj": 95, "pwa": 1}, {"d": "PDB", "s": "FEDERICO SUAREZ", "v": "ALEJANDRA CAMARA", "c": 9, "a": 9, "paa": 58, "pma": 49, "aaa": 8, "ama": 6, "msj": 3, "pwa": 0}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "HERNAN ULLOA", "c": 227, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 171, "pwa": 1}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "CLAUDIO CHAPARRO", "c": 219, "a": 5, "paa": 4, "pma": 7, "aaa": 1, "ama": 3, "msj": 141, "pwa": 0}, {"d": "PALCO", "s": "MAXIMILIANO KLIMACEK", "v": "RODRIGO PAZ", "c": 3, "a": 0, "paa": 0, "pma": 0, "aaa": 0, "ama": 0, "msj": 2, "pwa": 0}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "AGUSTIN MIÑO", "c": 140, "a": 94, "paa": 214, "pma": 222, "aaa": 55, "ama": 58, "msj": 102, "pwa": 7}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "LAURA DOMINGUEZ", "c": 160, "a": 158, "paa": 595, "pma": 658, "aaa": 127, "ama": 141, "msj": 106, "pwa": 6}, {"d": "PALCO", "s": "GIAN FONTANA", "v": "AGUSTIN MALGARINI", "c": 420, "a": 363, "paa": 1438, "pma": 1597, "aaa": 303, "ama": 299, "msj": 232, "pwa": 16}, {"d": "PALCO", "s": "DAMIAN DE SANTO", "v": "ALEJANDRO BIZCARRA", "c": 94, "a": 73, "paa": 192, "pma": 223, "aaa": 43, "ama": 38, "msj": 65, "pwa": 7}, {"d": "PDB", "s": "GABRIEL GAROFALO", "v": "JUAN FLOCCO", "c": 32, "a": 31, "paa": 95, "pma": 98, "aaa": 27, "ama": 25, "msj": 30, "pwa": 1}]};
+const $ = (sel, raiz) => (raiz || document).querySelector(sel);
+const $$ = (sel, raiz) => Array.from((raiz || document).querySelectorAll(sel));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const fInt = (v) => Math.round(v).toLocaleString("es-AR");
+const fDec = (v) => v.toLocaleString("es-AR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fPct = (v, dec) => (v * 100).toLocaleString("es-AR", {minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0}) + "%";
+const fArs = (v) => {
+  if (v >= 1e6) return (v / 1e6).toLocaleString("es-AR", {maximumFractionDigits: 1}) + " M";
+  if (v >= 1e3) return Math.round(v / 1e3).toLocaleString("es-AR") + " k";
+  return fInt(v);
+};
+const oPct = (num, den, dec) => den > 0 ? fPct(num / den, dec) : "–";
+
+function chips(cont, alCambiar) {
+  cont.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    $$("button", cont).forEach((x) => x.classList.toggle("on", x === b));
+    alCambiar(b.dataset.v);
+  });
+}
+
+/* ---- Evolución diaria (sin domingos) ---- */
+const ed = {cta: "GRUPO", rango: "14"};
+
+function renderDias() {
+  const fechas = [...new Set(D.dias.map((r) => r.f))].sort().reverse();
+  const visibles = ed.rango === "*" ? fechas : fechas.slice(0, Number(ed.rango));
+  const porFecha = new Map();
+  for (const r of D.dias) {
+    if (!visibles.includes(r.f)) continue;
+    if (ed.cta !== "GRUPO" && r.cta !== ed.cta) continue;
+    const acc = porFecha.get(r.f) || {l: r.l, e: 0, en: 0, cv: 0, p: 0, fa: 0};
+    acc.e += r.e; acc.en += r.en; acc.cv += r.cv; acc.p += r.p; acc.fa += r.fa;
+    porFecha.set(r.f, acc);
+  }
+  const filas = [...porFecha.entries()].sort((a, b) => b[0] < a[0] ? -1 : 1);
+  const tot = {e: 0, en: 0, cv: 0, p: 0, fa: 0};
+  let cuerpo = "";
+  for (const [, r] of filas) {
+    tot.e += r.e; tot.en += r.en; tot.cv += r.cv; tot.p += r.p; tot.fa += r.fa;
+    cuerpo += `<tr><th class="ind">${esc(r.l)}</th><td class="num">${fInt(r.e)}</td>` +
+      `<td class="num">${oPct(r.en, r.e)}</td><td class="num">${oPct(r.cv, r.en, 1)}</td>` +
+      `<td class="num">${fInt(r.p)}</td><td class="num">${fArs(r.fa)}</td></tr>`;
+  }
+  cuerpo += `<tr class="total"><th class="ind">Total</th><td class="num">${fInt(tot.e)}</td>` +
+    `<td class="num">${oPct(tot.en, tot.e)}</td><td class="num">${oPct(tot.cv, tot.en, 1)}</td>` +
+    `<td class="num">${fInt(tot.p)}</td><td class="num">${fArs(tot.fa)}</td></tr>`;
+  $("#tabla-dias tbody").innerHTML = cuerpo;
+}
+
+/* ---- K+T agrupado por supervisor, ventanas mensuales ---- */
+const kt = {dist: "*", sup: "*", uso: "*", act: "act", q: "", ordK: "uso", ordDir: -1};
+const psAa = (r) => r.aaa > 0 ? r.paa / (r.aaa * D.semAa) : 0;
+const psMa = (r) => r.ama > 0 ? r.pma / (r.ama * D.semMa) : 0;
+const usoDe = (r) => psMa(r) / D.capacidad;
+const bandaOk = (u) => kt.uso === "*" || (kt.uso === "bajo" && u < 0.2) ||
+  (kt.uso === "medio" && u >= 0.2 && u < 0.6) || (kt.uso === "alto" && u >= 0.6);
+
+function filasKt() {
+  return D.kt.filter((r) => {
+    if (kt.act === "act" && r.a === 0) return false;
+    if (kt.dist !== "*" && r.d !== kt.dist) return false;
+    if (kt.sup !== "*" && r.s !== kt.sup) return false;
+    if (!bandaOk(usoDe(r))) return false;
+    if (kt.q && !norm(r.v + " " + r.s).includes(norm(kt.q))) return false;
+    return true;
+  });
+}
+
+function renderSupervisores() {
+  const sups = [...new Set(D.kt.filter((r) => kt.dist === "*" || r.d === kt.dist).map((r) => r.s))].sort();
+  $("#f-sup").innerHTML = '<option value="*">Todos los supervisores</option>' +
+    sups.map((s) => `<option value="${esc(s)}"${s === kt.sup ? " selected" : ""}>${esc(s)}</option>`).join("");
+  if (kt.sup !== "*" && !sups.includes(kt.sup)) kt.sup = "*";
+}
+
+function agregar(filas) {
+  const t = filas.reduce((a, r) => ({c: a.c + r.c, a: a.a + r.a, paa: a.paa + r.paa,
+                                     pma: a.pma + r.pma, aaa: a.aaa + r.aaa, ama: a.ama + r.ama,
+                                     msj: a.msj + r.msj, pwa: a.pwa + r.pwa}),
+                         {c: 0, a: 0, paa: 0, pma: 0, aaa: 0, ama: 0, msj: 0, pwa: 0});
+  t.psAa = t.aaa > 0 ? t.paa / (t.aaa * D.semAa) : 0;
+  t.psMa = t.ama > 0 ? t.pma / (t.ama * D.semMa) : 0;
+  t.uso = t.psMa / D.capacidad;
+  return t;
+}
+
+function celdasMetricas(m) {
+  const cls = m.uso >= 0.6 ? "ok" : (m.uso < 0.2 ? "bajo" : "");
+  return `<td class="num">${fInt(m.c)}</td><td class="num">${fInt(m.msj)}</td>` +
+    `<td class="num">${fInt(m.pwa)}</td>` +
+    `<td class="num">${fDec(m.psAa)}</td><td class="num">${fDec(m.psMa)}</td>` +
+    `<td class="num uso ${cls}">${fPct(m.uso)}</td>`;
+}
+
+function renderKt() {
+  const filas = filasKt();
+  const val = {v: (r) => r.v, c: (r) => r.c, msj: (r) => r.msj, pwa: (r) => r.pwa,
+               psa: psAa, psm: psMa, uso: usoDe};
+  const clave = val[kt.ordK] || usoDe;
+  const textual = kt.ordK === "v";
+  const claveGrupo = {c: "c", msj: "msj", pwa: "pwa",
+                      psa: "psAa", psm: "psMa", uso: "uso"}[kt.ordK] || "uso";
+
+  const grupos = new Map();
+  for (const r of filas) {
+    const k = r.d + "|" + r.s;
+    if (!grupos.has(k)) grupos.set(k, {d: r.d, s: r.s, filas: []});
+    grupos.get(k).filas.push(r);
+  }
+  const lista = [...grupos.values()];
+  for (const gpo of lista) {
+    gpo.m = agregar(gpo.filas);
+    gpo.filas.sort((a, b) => {
+      const x = clave(a), y = clave(b);
+      const cmp = typeof x === "string" ? x.localeCompare(y, "es") : x - y;
+      return cmp * kt.ordDir || a.v.localeCompare(b.v, "es");
+    });
+  }
+  lista.sort((a, b) => textual
+    ? a.s.localeCompare(b.s, "es") || a.d.localeCompare(b.d, "es")
+    : (a.m[claveGrupo] - b.m[claveGrupo]) * kt.ordDir || a.s.localeCompare(b.s, "es"));
+
+  let cuerpo = "";
+  for (const gpo of lista) {
+    cuerpo += `<tr class="sup"><th class="ind">${esc(gpo.s)} <span class="dist-tag">${esc(gpo.d)}</span></th>` +
+      celdasMetricas(gpo.m) + `</tr>`;
+    for (const r of gpo.filas) {
+      cuerpo += `<tr class="vend"><th class="ind v">${esc(r.v)}</th>` +
+        celdasMetricas({c: r.c, msj: r.msj, pwa: r.pwa, psAa: psAa(r), psMa: psMa(r),
+                        uso: usoDe(r)}) + `</tr>`;
+    }
+  }
+  $("#tabla-kt tbody").innerHTML = cuerpo ||
+    '<tr><td colspan="6" class="vacio">Sin vendedores para los filtros elegidos.</td></tr>';
+
+  const tot = agregar(filas);
+  $("#kt-sel").textContent = filas.length
+    ? `Selección: ${filas.length} vendedores en ${lista.length} mesas · ${fInt(tot.c)} clientes · ` +
+      `${fInt(tot.msj)} reciben WA · ${fInt(tot.pwa)} pedidos WA en ${D.lblMa} · ` +
+      `ped/sem ${fDec(tot.psMa)} (vs ${fDec(tot.psAa)} en ${D.lblAa}) · uso ponderado ${fPct(tot.uso)}`
+    : "Selección vacía";
+  $$("#tabla-kt thead th[data-k]").forEach((th) => {
+    th.setAttribute("aria-sort", th.dataset.k === kt.ordK ? (kt.ordDir > 0 ? "ascending" : "descending") : "none");
+  });
+}
+
+chips($("#f-cta"), (v) => { ed.cta = v; renderDias(); });
+chips($("#f-rango"), (v) => { ed.rango = v; renderDias(); });
+chips($("#f-dist"), (v) => { kt.dist = v; renderSupervisores(); renderKt(); });
+chips($("#f-uso"), (v) => { kt.uso = v; renderKt(); });
+chips($("#f-act"), (v) => { kt.act = v; renderKt(); });
+$("#f-sup").addEventListener("change", (ev) => { kt.sup = ev.target.value; renderKt(); });
+$("#f-q").addEventListener("input", (ev) => { kt.q = ev.target.value.trim(); renderKt(); });
+$("#tabla-kt thead").addEventListener("click", (ev) => {
+  const th = ev.target.closest("th[data-k]"); if (!th) return;
+  const k = th.dataset.k;
+  kt.ordDir = kt.ordK === k ? -kt.ordDir : (k === "v" ? 1 : -1);
+  kt.ordK = k;
+  renderKt();
+});
+
+renderDias();
+renderSupervisores();
+renderKt();
+</script>
